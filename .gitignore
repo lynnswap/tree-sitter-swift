@@ -1,9 +1,13 @@
 node_modules
 /src/*
 !/src/scanner.c
+!/src/parser.c
+!/src/tree_sitter/
+!/src/tree_sitter/*.h
 !/src/*.json
 *.swp
 /build
+/.swiftpm
 Cargo.lock
 /target/*
 *.a

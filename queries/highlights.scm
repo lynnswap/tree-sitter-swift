@@ -70,7 +70,6 @@
   "protocol"
   "extension"
   "indirect"
-  "nonisolated"
   "override"
   "convenience"
   "required"
