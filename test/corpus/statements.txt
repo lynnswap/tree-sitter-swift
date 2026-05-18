@@ -1175,12 +1175,30 @@ Compiler diagnostics
 (source_file
   (directive
     (simple_identifier))
-  (diagnostic)
+  (diagnostic
+    (value_arguments
+      (value_argument
+        (line_string_literal
+          (line_str_text)))))
   (directive
     (simple_identifier))
-  (diagnostic)
+  (diagnostic
+    (value_arguments
+      (value_argument
+        (line_string_literal
+          (line_str_text)))))
   (directive)
-  (diagnostic)
+  (diagnostic
+    (value_arguments
+      (value_argument
+        (value_argument_label
+          (simple_identifier))
+        (line_string_literal
+          (line_str_text)))
+      (value_argument
+        (value_argument_label
+          (simple_identifier))
+        (integer_literal))))
   (directive))
 
 ===

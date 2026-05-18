@@ -174,6 +174,7 @@ module.exports = grammar({
     // These are keywords sometimes, but simple identifiers other times, and it just depends on the rest of their usage.
     [$._contextual_simple_identifier, $._modifierless_class_declaration],
     [$._contextual_simple_identifier, $.property_behavior_modifier],
+    [$._contextual_simple_identifier, $.member_modifier],
     [$._contextual_simple_identifier, $.parameter_modifier],
     [$._contextual_simple_identifier, $.type_parameter_pack],
     [$._contextual_simple_identifier, $.type_pack_expansion],
@@ -287,6 +288,8 @@ module.exports = grammar({
         "discard",
         "each",
         "lazy",
+        "isolated",
+        "nonisolated",
         "repeat",
         "package",
         $._parameter_ownership_modifier
@@ -2021,7 +2024,7 @@ module.exports = grammar({
     property_behavior_modifier: ($) => "lazy",
     type_modifiers: ($) => repeat1($.attribute),
     member_modifier: ($) =>
-      choice("override", "convenience", "required", "nonisolated"),
+      choice("override", "convenience", "required", "nonisolated", "isolated"),
     visibility_modifier: ($) =>
       seq(
         choice(
@@ -2116,11 +2119,9 @@ module.exports = grammar({
         seq(
           $._hash_symbol,
           choice(
-            // Using regexes here, rather than actually validating the string literal, because complex string literals
-            // cannot be used inside `token()` and we need that to ensure we get the right precedence.
-            seq(/error([^\r\n]*)/),
-            seq(/warning([^\r\n]*)/),
-            seq(/sourceLocation([^\r\n]*)/)
+            seq("error", $.value_arguments),
+            seq("warning", $.value_arguments),
+            seq("sourceLocation", $.value_arguments)
           )
         )
       ),

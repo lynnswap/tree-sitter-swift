@@ -1,5 +1,4 @@
 {
-  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "swift",
   "rules": {
     "source_file": {
@@ -177,6 +176,14 @@
         {
           "type": "STRING",
           "value": "lazy"
+        },
+        {
+          "type": "STRING",
+          "value": "isolated"
+        },
+        {
+          "type": "STRING",
+          "value": "nonisolated"
         },
         {
           "type": "STRING",
@@ -10571,6 +10578,10 @@
         {
           "type": "STRING",
           "value": "nonisolated"
+        },
+        {
+          "type": "STRING",
+          "value": "isolated"
         }
       ]
     },
@@ -11169,8 +11180,12 @@
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "PATTERN",
-                    "value": "error([^\\r\\n]*)"
+                    "type": "STRING",
+                    "value": "error"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "value_arguments"
                   }
                 ]
               },
@@ -11178,8 +11193,12 @@
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "PATTERN",
-                    "value": "warning([^\\r\\n]*)"
+                    "type": "STRING",
+                    "value": "warning"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "value_arguments"
                   }
                 ]
               },
@@ -11187,8 +11206,12 @@
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "PATTERN",
-                    "value": "sourceLocation([^\\r\\n]*)"
+                    "type": "STRING",
+                    "value": "sourceLocation"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "value_arguments"
                   }
                 ]
               }
@@ -11374,6 +11397,10 @@
     ],
     [
       "_contextual_simple_identifier",
+      "member_modifier"
+    ],
+    [
+      "_contextual_simple_identifier",
       "parameter_modifier"
     ],
     [
@@ -11531,6 +11558,5 @@
   "inline": [
     "_locally_permitted_modifiers"
   ],
-  "supertypes": [],
-  "reserved": {}
+  "supertypes": []
 }

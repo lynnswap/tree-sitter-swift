@@ -12,6 +12,47 @@ class Empty {}
     (class_body)))
 
 ================================================================================
+Class with isolated deinitializer
+================================================================================
+
+@MainActor final class C {
+    isolated deinit {}
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    (modifiers
+      (attribute
+        (user_type
+          (type_identifier)))
+      (inheritance_modifier))
+    (type_identifier)
+    (class_body
+      (deinit_declaration
+        (modifiers
+          (member_modifier))
+        (function_body)))))
+
+================================================================================
+Classes named with contextual isolation keywords
+================================================================================
+
+class isolated {}
+class nonisolated {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (class_declaration
+    (type_identifier)
+    (class_body))
+  (class_declaration
+    (type_identifier)
+    (class_body)))
+
+================================================================================
 Class with methods
 ================================================================================
 
